@@ -11,11 +11,12 @@ function cleanSingleAmazonLink(link) {
   // グループ1: ベースURL, グループ2: パス(gp/product または dp), グループ3: 商品ID(ASIN)
   const amazonRefRegex = /^(https:\/\/www\.amazon\.co\.jp)\/(gp|dp)\/product\/([a-zA-Z0-9]{10}).*\/ref=.*/;
   const match = link.href.match(amazonRefRegex);
+  const affiliate = 'tag=bookmeter_book_middle_detail_pc_login-22';
 
   if (match) {
     const originalUrl = link.href;
     // キャプチャしたグループを使い、元のパス形式を維持したURLを再構築します
-    const newUrl = `${match[1]}/${match[2]}/${match[3]}`;
+    const newUrl = `${match[1]}/${match[2]}/${match[3]}/?${affiliate}`;
 
     if (originalUrl !== newUrl) {
       link.href = newUrl;
